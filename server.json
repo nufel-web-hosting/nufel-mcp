@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "no.nufel/nufel",
+  "title": "Nufel Web Hosting",
+  "description": "Norwegian web hosting for AI coders: files, databases, email, WordPress, DNS and git deploy.",
+  "version": "1.1.0",
+  "websiteUrl": "https://nufel.no/mcp-webhotell",
+  "icons": [
+    { "src": "https://nufel.no/assets/img/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
+    { "src": "https://nufel.no/assets/img/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.nufel.no" }
+  ]
+}

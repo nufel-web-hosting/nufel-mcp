@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "nufel": {
+      "type": "http",
+      "url": "https://mcp.nufel.no",
+      "headers": { "Authorization": "Bearer nfk_..." }
+    }
+  }
+}
