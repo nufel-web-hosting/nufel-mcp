@@ -3,6 +3,8 @@
 # Nufel MCP
 
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-no.nufel%2Fnufel-F46521)](https://registry.modelcontextprotocol.io/v0/servers?search=no.nufel)
+[![Glama](https://glama.ai/mcp/connectors/no.nufel/nufel/badges/score.svg)](https://glama.ai/mcp/connectors/no.nufel/nufel)
+[![Listed on AI-Powered](https://ai-powered.com/badge/listed/nufel-web-hosting.svg)](https://ai-powered.com/mcp/nufel-web-hosting?utm_source=badge)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Let your AI agent work on your own websites: files, databases, email, subdomains, DNS, WordPress and git deploy, on
@@ -148,4 +150,4 @@ Tools that overwrite or remove are marked `destructiveHint`, so your agent can a
 - Changes: [CHANGELOG.md](CHANGELOG.md)
 - Questions or a security issue: [nufel.com/contact](https://nufel.com/contact)
 
-Nufel is a Norwegian web host, since 2009.
+Nufel is a Norwegian web host. The name dates from 2009; the company and the platform are new in 2026.
