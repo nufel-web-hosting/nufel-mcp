@@ -7,8 +7,8 @@
 [![Listed on AI-Powered](https://ai-powered.com/badge/listed/nufel-web-hosting.svg)](https://ai-powered.com/mcp/nufel-web-hosting?utm_source=badge)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Let your AI agent work on your own websites: files, databases, email, subdomains, DNS, WordPress and git deploy, on
-[Nufel](https://nufel.com) web hosting.
+Let your AI agent work on your own websites: files, databases, email, subdomains, DNS, WordPress, scheduled jobs and
+git deploy, on [Nufel](https://nufel.com) web hosting.
 
 *Norsk: koble Claude, ChatGPT eller Cursor til webhotellet ditt hos Nufel. Se [dokumentasjonen på norsk](https://nufel.no/dokumentasjon).*
 
@@ -77,7 +77,7 @@ passwords, your package or payment.
 | Right | On Min side | Tools |
 | --- | --- | --- |
 | (every key) | | `list_sites` |
-| `files:read` | Read files | `list_files`, `read_file`, `list_trash`, `list_subdomains` |
+| `files:read` | Read files | `list_files`, `read_file`, `list_trash`, `list_subdomains`, `list_cron_jobs` |
 | `files:write` | Change files | `write_file`, `upload_file`, `create_upload_link`, `create_folder`, `move_file`, `delete_file`, `restore_file`, `set_env` |
 | `db:read` | See databases | `list_databases` |
 | `db:write` | Create databases | `create_database` |
@@ -88,6 +88,7 @@ passwords, your package or payment.
 | `dns:read` | See DNS | `list_dns` |
 | `dns:write` | Change own DNS records | `add_dns_record`, `delete_dns_record`, `connect_domain` |
 | `apps:install` | Install WordPress | `install_wordpress`, `wordpress_addons` |
+| `cron:write` | Scheduled jobs | `create_cron_job`, `update_cron_job`, `delete_cron_job` |
 
 ## Tools
 
@@ -123,10 +124,15 @@ File, `.env` and database tools also take a subdomain with its own folder, such 
 | `connect_domain` | The domain and www to your Shopify shop, or back to Nufel. Email stays. Checks first. |
 | `install_wordpress` | WordPress, optionally with WooCommerce, on the website or a subdomain. Checks first. |
 | `wordpress_addons` | Themes and plugins: list, search wordpress.org, install, switch on and off, remove to the trash. |
+| `list_cron_jobs` | The website's scheduled jobs, their next runs, the log, and how many more there is room for. |
+| `create_cron_job` | Runs one `.php` file of the website on a schedule: `hourly`, `daily`, `weekly` or cron fields in UTC. |
+| `update_cron_job` | Changes the schedule, script or note of a job; the id and the log stay. |
+| `delete_cron_job` | Stops a scheduled job. Its script and log stay. |
 | `list_git_repos` | The git repositories connected to the website. |
 | `deploy_git` | Fetches the newest commit and deploys the branch now. |
 
-Tools that overwrite or remove are marked `destructiveHint`, so your agent can ask you first.
+Every tool is marked for your agent: `readOnlyHint` when it only reads, `openWorldHint` when it changes your live
+hosting, and `destructiveHint` when it overwrites or removes, so the agent can ask you first.
 
 ## Safety
 
@@ -137,6 +143,8 @@ Tools that overwrite or remove are marked `destructiveHint`, so your agent can a
 - Executables, `.htaccess` lines that make other files run as PHP, and PHP that looks like a backdoor are refused. Every
   file is scanned for malware.
 - Themes and plugins come only from wordpress.org.
+- Scheduled jobs run one `.php` file of the website, never shell commands or URLs: at least 5 minutes apart, 3, 10
+  or 20 jobs per package, and each run is stopped after 5 minutes. The output goes to `cron-logs/`.
 - Websites send email through SMTP on port 587, up to 100 emails a day per account; PHP's `mail()` is off.
 - Connected agents at once: 1 in Nufel Prompt, up to 5 in Nufel Commit, unlimited in Nufel Deploy. Revoking a key frees
   its place right away.

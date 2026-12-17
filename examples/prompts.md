@@ -16,5 +16,7 @@ Plain words are enough. The agent picks the tools; these are the ones it will li
 | Find a theme for the shop and use it. | `wordpress_addons` |
 | Make a child theme with our colours and font. | `write_file`, `wordpress_addons` |
 | Point mydomain.com at my Shopify shop, keep the email. | `connect_domain` (checks first, then asks you) |
+| Send the newsletter every Monday morning. | `create_cron_job` (asks you first) |
+| Why didn't last night's job run? | `list_cron_jobs`, `read_file` (the log in `cron-logs/`) |
 | I pushed to main. Deploy it. | `deploy_git` |
 | I deleted the wrong file. Put it back. | `list_trash`, `restore_file` |
